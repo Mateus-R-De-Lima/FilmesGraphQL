@@ -1,4 +1,6 @@
-﻿namespace FilmesGraphQL.API.Models
+﻿using FilmesGraphQL.API.Models.Enums;
+
+namespace FilmesGraphQL.API.Models
 {
     public class Filme
     {
@@ -11,6 +13,8 @@
         public DateTime DataDeLancamento { get; set; }
 
         public ICollection<Avaliacao>? Avaliacoes { get; set; }
+
+        public Genero Genero { get; set; }
 
     }
 }
