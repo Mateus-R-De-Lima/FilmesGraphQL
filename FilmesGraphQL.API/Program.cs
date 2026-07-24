@@ -1,29 +1,32 @@
 using FilmesGraphQL.API.Data;
+using FilmesGraphQL.API.GraphQL;
+using FilmesGraphQL.API.GraphQL.Queries;
+using GraphQL;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddDbContext<FilmesDbContext>(options =>
-    options.UseSqlServer(connectionString));        
+    options.UseSqlServer(connectionString));
 
-// Add services to the container.
+builder.Services.AddScoped<FilmeQuery>();
+
+builder.Services
+    .AddGraphQL(b => b
+        .AddSchema<FilmeSchema>(GraphQL.DI.ServiceLifetime.Scoped)
+        .AddSystemTextJson()
+        .AddGraphTypes(typeof(FilmeSchema).Assembly));
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
+app.UseGraphQL();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();

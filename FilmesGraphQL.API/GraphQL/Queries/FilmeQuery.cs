@@ -9,22 +9,21 @@ namespace FilmesGraphQL.API.GraphQL.Queries
     {
         public FilmeQuery(FilmesDbContext filmesDbContext)
         {
-            Field<ListGraphType<FilmeType>>("filmes").ResolveAsync(async a => await filmesDbContext.Filmes.ToListAsync());
+            Field<ListGraphType<FilmeType>>("filmes")
+                .ResolveAsync(async _ =>
+                    await filmesDbContext.Filmes
+                        .Include(f => f.Avaliacoes)
+                        .ToListAsync());
 
             Field<FilmeType>("filme")
-                .Arguments(
-                new QueryArguments(new QueryArgument<NonNullGraphType<UIntGraphType>>()
+                .Argument<NonNullGraphType<IdGraphType>>("id")
+                .ResolveAsync(async contexto =>
                 {
-                    Name = "id",
-                })).ResolveAsync(async contexto =>
-                {
-                    var id = contexto.GetArgument<uint>("id");
-                    return await filmesDbContext.Filmes.SingleAsync(a => a.Id == id);
-
+                    var id = uint.Parse(contexto.GetArgument<string>("id"));
+                    return await filmesDbContext.Filmes
+                        .Include(f => f.Avaliacoes)
+                        .SingleOrDefaultAsync(f => f.Id == id);
                 });
-
-
-
         }
     }
 }
