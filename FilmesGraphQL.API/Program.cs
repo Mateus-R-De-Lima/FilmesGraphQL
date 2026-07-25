@@ -1,6 +1,8 @@
 using FilmesGraphQL.API.Data;
 using FilmesGraphQL.API.GraphQL;
+using FilmesGraphQL.API.GraphQL.DataLoaders;
 using FilmesGraphQL.API.GraphQL.Queries;
+using FilmesGraphQL.API.GraphQL.Types;
 using GraphQL;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,11 +16,14 @@ builder.Services.AddDbContext<FilmesDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<FilmeQuery>();
+builder.Services.AddScoped<FilmeType>();
+builder.Services.AddScoped<AvaliacaoBatchData>();
 
 builder.Services
     .AddGraphQL(b => b
         .AddSchema<FilmeSchema>(GraphQL.DI.ServiceLifetime.Scoped)
         .AddSystemTextJson()
+        .AddDataLoader()
         .AddGraphTypes(typeof(FilmeSchema).Assembly));
 
 builder.Services.AddControllers();

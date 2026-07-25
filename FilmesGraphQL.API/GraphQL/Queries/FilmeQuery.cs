@@ -12,7 +12,7 @@ namespace FilmesGraphQL.API.GraphQL.Queries
             Field<ListGraphType<FilmeType>>("filmes")
                 .ResolveAsync(async _ =>
                     await filmesDbContext.Filmes
-                        .Include(f => f.Avaliacoes)
+                        .AsNoTracking()
                         .ToListAsync());
 
             Field<FilmeType>("filme")
@@ -21,7 +21,7 @@ namespace FilmesGraphQL.API.GraphQL.Queries
                 {
                     var id = uint.Parse(contexto.GetArgument<string>("id"));
                     return await filmesDbContext.Filmes
-                        .Include(f => f.Avaliacoes)
+                        .AsNoTracking()
                         .SingleOrDefaultAsync(f => f.Id == id);
                 });
         }
