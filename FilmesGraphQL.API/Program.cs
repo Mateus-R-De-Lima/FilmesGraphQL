@@ -1,6 +1,7 @@
 using FilmesGraphQL.API.Data;
 using FilmesGraphQL.API.GraphQL;
 using FilmesGraphQL.API.GraphQL.DataLoaders;
+using FilmesGraphQL.API.GraphQL.Mutations;
 using FilmesGraphQL.API.GraphQL.Queries;
 using FilmesGraphQL.API.GraphQL.Types;
 using GraphQL;
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<FilmesDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<FilmeQuery>();
+builder.Services.AddScoped<FilmeMutation>();
 builder.Services.AddScoped<FilmeType>();
 builder.Services.AddScoped<AvaliacaoBatchData>();
 

@@ -1,11 +1,14 @@
-﻿using FilmesGraphQL.API.GraphQL.Types;
+﻿using FilmesGraphQL.API.Data;
+using FilmesGraphQL.API.GraphQL.Types;
 using FilmesGraphQL.API.GraphQL.Types.Inputs;
+using GraphQL;
+using Microsoft.EntityFrameworkCore;
 
 namespace FilmesGraphQL.API.GraphQL.Mutations
 {
     public class FilmeMutation : ObjectGraphType
     {
-        public FilmeMutation()
+        public FilmeMutation(FilmesDbContext filmesDbContext)
         {
             Field<FilmeType>("CreateFilme")
                 .Arguments( // Arguments são os parâmetros que a mutação recebe. No caso, estamos recebendo um objeto do tipo FilmeInputType, que contém as informações necessárias para criar um novo filme.
@@ -13,6 +16,13 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                 {
                     Name = "filme",
                     Description = "Informações do filme a ser criado"
+                }).ResolveAsync(async ctx =>
+                {
+                    var filme = ctx.GetArgument<Filme>("filme");
+                    Console.WriteLine(filme.Nome);
+                    filmesDbContext.Filmes.Add(filme);
+                    await filmesDbContext.SaveChangesAsync();
+                    return filme;
                 });
 
 
@@ -28,7 +38,17 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                         Name = "filme",
                         Description = "Informações do filme a ser atualizado"
                     }
-                );
+                ).ResolveAsync(async ctx =>
+                {
+                    var id = ctx.GetArgument<uint>("id");
+                    var filme = ctx.GetArgument<Filme>("filme");                   
+
+                    filme.Id = id;
+                  
+                    filmesDbContext.Filmes.Update(filme);
+                    await filmesDbContext.SaveChangesAsync();
+                    return filme;
+                });
 
             Field<BooleanGraphType>("DeleteFilme").Arguments(
                 new QueryArgument<NonNullGraphType<IdGraphType>>()
@@ -36,7 +56,22 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                     Name = "id",
                     Description = "ID do filme a ser excluído"
                 }
-            );
+            ).ResolveAsync( async contexto =>
+            {
+                var id = contexto.GetArgument<uint>("id");
+                var filme = await filmesDbContext.Filmes.FindAsync(id);
+
+                if (filme is not null)
+                {
+                    filmesDbContext.Remove(filme);
+                    await filmesDbContext.SaveChangesAsync();
+                    return true;
+                }
+                ;
+
+                return false;
+
+            });
         }
     }
 }
