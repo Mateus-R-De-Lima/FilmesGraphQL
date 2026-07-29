@@ -19,6 +19,8 @@ builder.Services.AddDbContext<FilmesDbContext>(options =>
 builder.Services.AddScoped<FilmeQuery>();
 builder.Services.AddScoped<FilmeMutation>();
 builder.Services.AddScoped<FilmeType>();
+builder.Services.AddScoped<FilmeErrorType>();
+builder.Services.AddScoped<FilmePayloadType>();
 builder.Services.AddScoped<AvaliacaoBatchData>();
 
 builder.Services

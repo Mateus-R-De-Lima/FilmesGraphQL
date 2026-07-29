@@ -6,17 +6,14 @@ namespace FilmesGraphQL.API.GraphQL.Types.Inputs
     {
         public FilmeInputType()
         {
-            // No exemplo abaixo, o campo "Nome" é definido como um campo de entrada do tipo StringGraphType, com uma descrição associada.
-            // É uma opção, caso não quera usar a propriedade diretamente do modelo Filme. No entanto, neste caso, estamos usando a propriedade diretamente.
-            //Field<StringGraphType>("Nome").Description("Título do filme");
-
-
-            Field(x => x.Nome).Description("Título do filme");
-            Field(x => x.Descricao).Description("Descrição do filme");
-            Field(x => x.DataDeLancamento).Description("Ano de lançamento do filme");
-            Field(a => a.Genero, type: typeof(GeneroType))
+            Field(x => x.Nome, type: typeof(NonNullGraphType<StringGraphType>))
+                .Description("Título do filme");
+            Field(x => x.Descricao, type: typeof(NonNullGraphType<StringGraphType>))
+                .Description("Descrição do filme");
+            Field(x => x.DataDeLancamento, type: typeof(NonNullGraphType<DateTimeGraphType>))
+                .Description("Ano de lançamento do filme");
+            Field(a => a.Genero, type: typeof(NonNullGraphType<GeneroType>))
                 .Description("Gênero do filme");
-
         }
     }
 }
