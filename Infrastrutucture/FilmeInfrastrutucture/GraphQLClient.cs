@@ -7,11 +7,11 @@ namespace FilmeInfrastrutucture
     {
         private string Endpoint  = "https://localhost:7136/graphql";
 
-        private readonly GraphQLHttpClient httpClient;
+        protected readonly GraphQLHttpClient Client;
 
         public GraphQLClient()
         {
-            httpClient = new GraphQLHttpClient(Endpoint,new SystemTextJsonSerializer());
+            Client = new GraphQLHttpClient(Endpoint,new SystemTextJsonSerializer());
         }
     }
 }
