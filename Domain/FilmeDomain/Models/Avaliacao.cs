@@ -1,4 +1,4 @@
-﻿namespace FilmesGraphQL.API.Models
+﻿namespace FilmesGraphQL.Domain.Models
 {
     public class Avaliacao
     {

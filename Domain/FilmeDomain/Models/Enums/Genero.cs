@@ -1,4 +1,4 @@
-﻿namespace FilmesGraphQL.API.Models.Enums
+﻿namespace FilmesGraphQL.Domain.Models.Enums
 {
     public enum Genero
     {

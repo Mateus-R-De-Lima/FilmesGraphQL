@@ -1,4 +1,4 @@
-﻿using FilmesGraphQL.API.Models.Enums;
+﻿using FilmesGraphQL.Domain.Models.Enums;
 
 namespace FilmesGraphQL.API.GraphQL.Types.Enums
 {

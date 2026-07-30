@@ -1,9 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36804.6 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11925.98
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilmesGraphQL.API", "FilmesGraphQL.API\FilmesGraphQL.API.csproj", "{F4D26797-73C9-4276-9D30-A8F940272A08}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{EFCD316C-90B5-4DE8-BED8-256D8E6E3714}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilmeDomain", "Domain\FilmeDomain\FilmeDomain.csproj", "{F83101D9-FD52-47CB-BE14-D12359209CE8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastrutucture", "Infrastrutucture", "{A71C386E-6AD9-4EF8-8F54-785F5FE79FA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilmeInfrastrutucture", "Infrastrutucture\FilmeInfrastrutucture\FilmeInfrastrutucture.csproj", "{11BB1000-9586-4C62-8CF6-E54862752A2E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,9 +23,21 @@ Global
 		{F4D26797-73C9-4276-9D30-A8F940272A08}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F4D26797-73C9-4276-9D30-A8F940272A08}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F4D26797-73C9-4276-9D30-A8F940272A08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F83101D9-FD52-47CB-BE14-D12359209CE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F83101D9-FD52-47CB-BE14-D12359209CE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F83101D9-FD52-47CB-BE14-D12359209CE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F83101D9-FD52-47CB-BE14-D12359209CE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11BB1000-9586-4C62-8CF6-E54862752A2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11BB1000-9586-4C62-8CF6-E54862752A2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11BB1000-9586-4C62-8CF6-E54862752A2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11BB1000-9586-4C62-8CF6-E54862752A2E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F83101D9-FD52-47CB-BE14-D12359209CE8} = {EFCD316C-90B5-4DE8-BED8-256D8E6E3714}
+		{11BB1000-9586-4C62-8CF6-E54862752A2E} = {A71C386E-6AD9-4EF8-8F54-785F5FE79FA5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {38E968F0-6EC6-42F1-9EBA-A4B6D9733F43}

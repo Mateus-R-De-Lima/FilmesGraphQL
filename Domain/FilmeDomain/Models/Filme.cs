@@ -1,6 +1,6 @@
-﻿using FilmesGraphQL.API.Models.Enums;
+﻿using FilmesGraphQL.Domain.Models.Enums;
 
-namespace FilmesGraphQL.API.Models
+namespace FilmesGraphQL.Domain.Models
 {
     public class Filme
     {

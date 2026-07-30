@@ -1,4 +1,4 @@
-﻿using FilmesGraphQL.API.Models;
+﻿using FilmesGraphQL.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace FilmesGraphQL.API.Data
