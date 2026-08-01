@@ -7,18 +7,22 @@ namespace FilmesGraphQL.API.GraphQL.Queries
 {
     public class FilmeQuery : ObjectGraphType
     {
-        public FilmeQuery(FilmesDbContext filmesDbContext)
+        public FilmeQuery()
         {
             Field<ListGraphType<FilmeType>>("filmes")
-                .ResolveAsync(async _ =>
-                    await filmesDbContext.Filmes
+                .ResolveAsync(async ctx =>
+                {
+                    var filmesDbContext = ctx.RequestServices!.GetRequiredService<FilmesDbContext>();
+                    return await filmesDbContext.Filmes
                         .AsNoTracking()
-                        .ToListAsync());
+                        .ToListAsync();
+                });
 
             Field<FilmeType>("filme")
                 .Argument<NonNullGraphType<IdGraphType>>("id")
                 .ResolveAsync(async contexto =>
                 {
+                    var filmesDbContext = contexto.RequestServices!.GetRequiredService<FilmesDbContext>();
                     var id = uint.Parse(contexto.GetArgument<string>("id"));
                     return await filmesDbContext.Filmes
                         .AsNoTracking()

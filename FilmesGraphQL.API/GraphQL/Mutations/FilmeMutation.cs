@@ -9,7 +9,7 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
 {
     public class FilmeMutation : ObjectGraphType
     {
-        public FilmeMutation(FilmesDbContext filmesDbContext, FilmeMessage filmeMessage)
+        public FilmeMutation(FilmeMessage filmeMessage)
         {
             Field<FilmeType>("CreateFilme")
                 .Arguments( // Arguments são os parâmetros que a mutação recebe. No caso, estamos recebendo um objeto do tipo FilmeInputType, que contém as informações necessárias para criar um novo filme.
@@ -19,6 +19,7 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                     Description = "Informações do filme a ser criado"
                 }).ResolveAsync(async ctx =>
                 {
+                    var filmesDbContext = ctx.RequestServices!.GetRequiredService<FilmesDbContext>();
                     var filme = ctx.GetArgument<Filme>("filme");
                     Console.WriteLine(filme.Nome);
                     filmesDbContext.Filmes.Add(filme);
@@ -45,6 +46,7 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                     }
                 ).ResolveAsync(async ctx =>
                 {
+                    var filmesDbContext = ctx.RequestServices!.GetRequiredService<FilmesDbContext>();
                     var id = ctx.GetArgument<uint>("id");
                     var filme = ctx.GetArgument<Filme>("filme");                   
 
@@ -63,6 +65,7 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                 }
             ).ResolveAsync( async contexto =>
             {
+                var filmesDbContext = contexto.RequestServices!.GetRequiredService<FilmesDbContext>();
                 var id = contexto.GetArgument<uint>("id");
                 var filme = await filmesDbContext.Filmes.FindAsync(id);
 

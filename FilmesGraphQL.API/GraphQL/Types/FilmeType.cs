@@ -7,7 +7,7 @@ namespace FilmesGraphQL.API.GraphQL.Types
 {
     public class FilmeType : ObjectGraphType<Filme>
     {
-        public FilmeType(IDataLoaderContextAccessor accessor, AvaliacaoBatchData avaliacoes)
+        public FilmeType(IDataLoaderContextAccessor accessor)
         {
             Field(a => a.Id).Description("ID do filme");
             Field(a => a.Nome).Description("Nome do filme");
@@ -21,6 +21,7 @@ namespace FilmesGraphQL.API.GraphQL.Types
                 .Description("Avaliações do filme")
                 .ResolveAsync(ctx =>
                 {
+                    var avaliacoes = ctx.RequestServices!.GetRequiredService<AvaliacaoBatchData>();
                     var loader = accessor.Context!
                         .GetOrAddCollectionBatchLoader<uint, Avaliacao>(
                             "AvaliacoesByFilmeId",
