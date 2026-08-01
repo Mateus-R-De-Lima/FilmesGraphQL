@@ -27,5 +27,22 @@ namespace FilmeInfrastrutucture.Services
 
             return resposta.Data.Filme;
         }
+
+        public async Task<List<Filme>> GetAllFilmes()
+        {
+            var query = new GraphQLRequest()
+            {
+                Query = @"{         
+                    filmes {
+                        id
+                        nome
+                        descricao
+                        dataDeLancamento
+                        genero 
+                    }}"
+            };
+            var resposta = await Client.SendQueryAsync<ResponseListFilmesDTO>(query);
+            return resposta.Data.Filmes;
+        }
     }
 }
