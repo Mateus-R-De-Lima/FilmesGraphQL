@@ -1,4 +1,5 @@
 ﻿using FilmesGraphQL.API.Data;
+using FilmesGraphQL.API.GraphQL.Subscriptions.Messages;
 using FilmesGraphQL.API.GraphQL.Types;
 using FilmesGraphQL.API.GraphQL.Types.Inputs;
 using GraphQL;
@@ -8,7 +9,7 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
 {
     public class FilmeMutation : ObjectGraphType
     {
-        public FilmeMutation(FilmesDbContext filmesDbContext)
+        public FilmeMutation(FilmesDbContext filmesDbContext, FilmeMessage filmeMessage)
         {
             Field<FilmeType>("CreateFilme")
                 .Arguments( // Arguments são os parâmetros que a mutação recebe. No caso, estamos recebendo um objeto do tipo FilmeInputType, que contém as informações necessárias para criar um novo filme.
@@ -22,6 +23,10 @@ namespace FilmesGraphQL.API.GraphQL.Mutations
                     Console.WriteLine(filme.Nome);
                     filmesDbContext.Filmes.Add(filme);
                     await filmesDbContext.SaveChangesAsync();
+
+                    // Notifica os assinantes da mutação de criação de filme
+                    filmeMessage.CreateFilme(filme);
+
                     return filme;
                 });
 
