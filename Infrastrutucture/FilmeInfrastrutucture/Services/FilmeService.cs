@@ -60,7 +60,7 @@ namespace FilmeInfrastrutucture.Services
                         genero 
                     }
                 }",
-                Variables = new { filme  = new {filme.Nome, filme.Descricao, filme.DataDeLancamento, filme.Genero } }
+                Variables = new { filme = new { filme.Nome, filme.Descricao, filme.DataDeLancamento, filme.Genero } }
             };
             var resposta = await Client.SendMutationAsync<ResponseFilmeDTO>(mutation);
             return resposta.Data.Filme;
@@ -100,5 +100,27 @@ namespace FilmeInfrastrutucture.Services
             var resposta = await Client.SendMutationAsync<ResponseDeleteFilme>(mutation);
             return resposta.Data.Deletado;
         }
+
+
+        public IObservable<GraphQLResponse<ResponseFilmeDTO>> SubscriptionFilmeCriado()
+        {
+            var query = new GraphQLRequest()
+            {
+                Query = @"
+                   subscription FilmeCriado {
+                  filme :  filmeCriado {
+                                     id
+                                     nome
+                                     descricao
+                                     dataDeLancamento
+                                     genero
+                                 }
+                }"
+            };
+
+            return Client.CreateSubscriptionStream<ResponseFilmeDTO>(query);
+             
+        }
+
     }
 }
